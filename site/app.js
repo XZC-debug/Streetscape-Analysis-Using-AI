@@ -431,7 +431,7 @@ function renderCoverageChart() {
     const stopShare = Number(row.total_ss_detections) / Math.max(Number(row.total_tl_detections), 1) * 100;
     return `
       <div class="bar-row">
-        <div class="bar-label">${escapeHtml(row.neighborhood)}</div>
+        <div class="bar-label">${escapeHtml(neighborhoodConfig[row.neighborhood]?.label ?? row.neighborhood)}</div>
         <div class="bar-track">
           <div class="bar-fill" style="width:${trafficWidth}%;"></div>
           <div class="bar-fill bar-secondary" style="width:${Math.min(trafficWidth * stopShare / 100, 100)}%; opacity:0.9;"></div>

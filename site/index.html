@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Streetscape Analysis Using AI</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f7c82'/%3E%3Cpath d='M7 8h4v16H7zM14 8h4v16h-4zM21 8h4v16h-4z' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -248,5 +249,18 @@
   ></script>
   <script src="./data-bundle.js"></script>
   <script src="./app.js" type="module"></script>
+<script>
+  // When embedded in an iframe, start at the map instead of the page intro.
+  // window.scrollTo only moves this frame, so the host page stays put.
+  if (window.self !== window.top) {
+    window.addEventListener("load", () => {
+      const target = document.getElementById("map");
+      const top = target.getBoundingClientRect().top;
+      if (window.scrollY === 0 && top > window.innerHeight / 2) {
+        window.scrollTo({ top: top - 8, behavior: "instant" });
+      }
+    });
+  }
+</script>
 </body>
 </html>

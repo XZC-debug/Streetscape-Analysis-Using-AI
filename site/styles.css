@@ -334,11 +334,16 @@ select {
   color: var(--text);
 }
 
-.toggle {
+.control-group .toggle {
   display: flex;
   align-items: center;
   gap: 8px;
   margin-top: 8px;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.control-group .toggle span {
   font-weight: 500;
   font-size: 0.9rem;
 }
